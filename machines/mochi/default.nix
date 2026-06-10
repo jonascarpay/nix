@@ -47,14 +47,29 @@ let
       exporter.directory = "/tank/PaperlessExports/";
     };
     networking.firewall.allowedTCPPorts = [ config.services.paperless.port ]; # MARK
-    systemd.services.paperless-exporter = {
-      after = [ "tank.mount" ];
-      bindsTo = [ "tank.mount" ];
-    };
+    systemd.services.paperless-exporter = { after = [ "tank.mount" ]; bindsTo = [ "tank.mount" ]; };
+    systemd.timers.paperless-exporter = { after = [ "tank.mount" ]; bindsTo = [ "tank.mount" ]; };
+    systemd.services.paperless-web = { after = [ "tank.mount" ]; bindsTo = [ "tank.mount" ]; };
+    systemd.services.paperless-consumer = { after = [ "tank.mount" ]; bindsTo = [ "tank.mount" ]; };
+    systemd.services.paperless-task-queue = { after = [ "tank.mount" ]; bindsTo = [ "tank.mount" ]; };
     services.caddy.virtualHosts."paperless.mochi.lan".extraConfig = ''
       tls internal
       reverse_proxy localhost:${builtins.toString(config.services.paperless.port)}
     '';
+
+    services.webdav = {
+      enable = true;
+      settings = {
+        address = "0.0.0.0";
+        port = 8823;
+        directory = config.services.paperless.consumptionDir;
+        permissions = "CR";
+        user = config.services.paperless.user;
+        users = [
+          { username = "admin"; password = "admin"; }
+        ];
+      };
+    };
   };
 
   git-sync = {
@@ -173,19 +188,6 @@ in
   services.xserver.xkb = {
     layout = "us";
     variant = "";
-  };
-
-  services.webdav = {
-    enable = true;
-    settings = {
-      address = "0.0.0.0";
-      port = 8823;
-      directory = config.services.paperless.consumptionDir;
-      permissions = "CR";
-      users = [
-        { username = "admin"; password = "admin"; }
-      ];
-    };
   };
 
   services.caddy.enable = true;
