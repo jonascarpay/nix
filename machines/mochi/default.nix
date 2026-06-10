@@ -1,4 +1,4 @@
-{ pkgs, lib, config, inputs, ... }:
+{ pkgs, unstable, lib, config, inputs, ... }:
 let
 
   # TODO: filebrowser, currently in 25.11
@@ -83,10 +83,11 @@ let
   zfs = {
     boot.supportedFilesystems = [ "zfs" ];
     networking.hostId = "8c2565a1";
-    # boot.zfs.extraPools = [ "tank" ];
+    boot.zfs.extraPools = [ "tank" ];
     boot.zfs.forceImportRoot = false; # man configuration.nix recommends setting to false
     boot.zfs.requestEncryptionCredentials = false;
     services.zfs.autoScrub.enable = true;
+    services.zfs.autoScrub.interval = "4 weeks";
     services.zfs.autoSnapshot.enable = true;
   };
 
