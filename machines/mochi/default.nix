@@ -143,8 +143,8 @@ let
             mochi-ts = "100.91.139.59";
           in
           [
-            { domain = "mochi.lan"; answer = mochi-ts; }
-            { domain = "*.mochi.lan"; answer = mochi-ts; }
+            { domain = "mochi.lan"; answer = mochi-ts; enabled = true; }
+            { domain = "*.mochi.lan"; answer = mochi-ts; enabled = true; }
           ];
       };
     };
