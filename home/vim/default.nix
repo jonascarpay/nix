@@ -388,14 +388,32 @@ let
   #   '';
   # };
 
-  lang-rust.programs.neovim = {
-    formatters.rust = {
-      exe = "rustfmt";
+  lang-rust.programs.neovim =
+    let
+      maudfmt = pkgs.rustPlatform.buildRustPackage rec {
+        pname = "maudfmt";
+        version = "0.1.9";
+        src = pkgs.fetchFromGitHub {
+          owner = "jeosas";
+          repo = "maudfmt";
+          rev = "v${version}";
+          hash = "sha256-/bPkwGDt2OFdjiKTwqx0Lcb7HYY5Jsd7OQZeFGoNdgI=";
+        };
+        cargoHash = "sha256-k7ZZQBsa72jlHSunFrg8wQsmJ/ICJK94/NVK9DQr12A=";
+        doCheck = false;
+      };
+      # maudfmt's own --rustfmt doesn't pass an edition and swallows rustfmt errors
+      maudfmt-rustfmt = pkgs.writeShellScript "maudfmt-rustfmt" ''
+        set -eo pipefail
+        ${maudfmt}/bin/maudfmt --stdin | rustfmt --edition 2024
+      '';
+    in
+    {
+      formatters.rust.exe = "${maudfmt-rustfmt}";
+      initLua = ''
+        vim.lsp.enable('rust_analyzer')
+      '';
     };
-    initLua = ''
-      vim.lsp.enable('rust_analyzer')
-    '';
-  };
 
   lang-lean.programs.neovim = {
     # No treesitter as of 2026-04-19
