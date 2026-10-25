@@ -371,6 +371,7 @@ let
       initLua = ''
         vim.lsp.enable('pyright')
         vim.lsp.enable('ruff')
+        vim.lsp.enable('ty')
       '';
     };
 

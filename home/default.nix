@@ -3,7 +3,7 @@ let
 
   python = {
     home.packages = [
-      pkgs.pyright
+      pkgs.ty
       (pkgs.python3.withPackages (p: [
         p.polars
         p.matplotlib
