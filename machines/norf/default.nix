@@ -1,4 +1,4 @@
-{ pkgs, config, ... }:
+{ pkgs, inputs, ... }:
 
 let
 
@@ -99,6 +99,11 @@ let
     };
   };
 
+  bootvine = {
+    imports = [ inputs.bootvine.nixosModules.default ];
+    services.bootvine.enable = true;
+  };
+
 in
 
 {
@@ -117,6 +122,7 @@ in
       docker
       brightness-control
       windows-mount
+      bootvine
     ];
 
   # networking.useNetworkd = true;
@@ -140,8 +146,6 @@ in
   networking.firewall.allowedTCPPorts = [ 8888 8889 ]; # For what??
 
   boot.loader.systemd-boot.memtest86.enable = true;
-
-  boot.plymouth.enable = true;
 
   environment.systemPackages = [ pkgs.perf ];
 
