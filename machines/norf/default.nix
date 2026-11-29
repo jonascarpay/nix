@@ -51,6 +51,7 @@ let
   zfs = {
     boot.supportedFilesystems = [ "zfs" ];
     networking.hostId = "02e716d7";
+    boot.zfs.forceImportRoot = false; # root is ext4; only affects initrd imports of root pools
     services.zfs.autoScrub.enable = true;
     services.zfs.autoSnapshot.enable = true;
     services.zfs.trim.enable = true;
@@ -100,7 +101,6 @@ let
   };
 
   bootvine = {
-    imports = [ inputs.bootvine.nixosModules.default ];
     services.bootvine.enable = true;
   };
 
@@ -118,7 +118,6 @@ in
       udisks
       zfs
       ../../nixos/global.nix
-      ../../nixos/gemini.nix
       docker
       brightness-control
       windows-mount

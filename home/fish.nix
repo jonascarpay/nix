@@ -1,6 +1,6 @@
 { pkgs, inputs, config, ... }:
 let
-  freqle-pkg = inputs.freqle.packages.${pkgs.system}.default;
+  freqle-pkg = inputs.freqle.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   freqle = "${freqle-pkg}/bin/freqle";
 

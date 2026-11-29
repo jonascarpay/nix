@@ -42,6 +42,7 @@ let
   zfs = {
     boot.supportedFilesystems = [ "zfs" ];
     networking.hostId = "3bf3504c";
+    boot.zfs.forceImportRoot = false; # root is ext4; only affects initrd imports of root pools
     boot.zfs.extraPools = [ "tank" ];
     services.zfs.autoScrub.enable = true;
     services.zfs.autoSnapshot.enable = true;

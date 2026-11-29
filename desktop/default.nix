@@ -7,7 +7,7 @@ let
   fuzzel-directory = { config, ... }:
     let
       history = "${config.xdg.dataHome}/freqle/directory-history";
-      freqle = "${inputs.freqle.packages.${pkgs.system}.default}/bin/freqle";
+      freqle = "${inputs.freqle.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/freqle";
       script = pkgs.writeShellScriptBin "fuzzel-directory" ''
         ${pkgs.python3}/bin/python3 ${./fuzzel-directory.py} ${freqle} ${history} /home/jmc/Dev
       '';
@@ -96,7 +96,7 @@ in
     gdm-niri-session
   ];
   programs.niri.enable = true;
-  # programs.niri.package = inputs.niri-flake.packages.${pkgs.system}.niri-unstable;
+  # programs.niri.package = inputs.niri-flake.packages.${pkgs.stdenv.hostPlatform.system}.niri-unstable;
   niri-flake.cache.enable = false;
 
   # Without this, Firefox (and other apps) can't open file open/save/upload

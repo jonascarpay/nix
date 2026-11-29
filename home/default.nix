@@ -106,7 +106,7 @@ in
   home = {
     stateVersion = "23.05";
     packages = [
-      pkgs.silver-searcher # TODO do I use this? yes for fzf fg
+      pkgs.silver-searcher-ng # TODO do I use this? yes for fzf fg
       pkgs.visidata
       pkgs.cloc
       pkgs.entr
@@ -136,6 +136,9 @@ in
     ignores = [ ".git/*" ];
   };
 
-  programs.ssh.enable = true;
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false; # old HM defaults were all equivalent to OpenSSH defaults
+  };
 
 }

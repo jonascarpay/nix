@@ -1,6 +1,6 @@
 { pkgs, config, inputs, ... }:
 let
-  freqle = "${inputs.freqle.packages.${pkgs.system}.default}/bin/freqle";
+  freqle = "${inputs.freqle.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/freqle";
 
   fzcmd-launch = pkgs.writeShellScript "command-launcher" ''
     HISTORY="$HOME/.local/share/freqle/command-history"

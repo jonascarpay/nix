@@ -1,7 +1,6 @@
 { inputs, pkgs, ... }:
 {
-  nixpkgs.overlays = [ inputs.jj-starship.overlays.default ];
-  home.packages = [ inputs.jj-starship.packages.${pkgs.system}.jj-starship ];
+  home.packages = [ inputs.jj-starship.packages.${pkgs.stdenv.hostPlatform.system}.jj-starship ];
   programs.starship = {
     enable = true;
     settings = {

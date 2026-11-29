@@ -43,7 +43,7 @@ in
       pkgs.liberation_ttf
       pkgs.nerd-fonts.sauce-code-pro
       # powerline-fonts
-      (inputs.dmmono.packages.${pkgs.system}.dm-mono-patched)
+      (inputs.dmmono.packages.${pkgs.stdenv.hostPlatform.system}.dm-mono-patched)
       # dm-mono-nerd-font
       # tewi-font
     ];

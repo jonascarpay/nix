@@ -2,11 +2,11 @@
   description = "nixos";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     unstable.url = "github:NixOS/nixpkgs";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager"; # TODO: release-26.11 once branched
       inputs.nixpkgs.follows = "nixpkgs";
     };
     agenix = {
@@ -26,7 +26,7 @@
       inputs.nixpkgs.follows = "unstable";
     };
     niri-flake = {
-      url = "github:sodiboo/niri-flake"; # https://github.com/sodiboo/niri-flake/issues/1365
+      url = "github:bugeats/niri-flake"; # TODO: back to sodiboo once https://github.com/sodiboo/niri-flake/issues/1856 is fixed; see also /issues/1365
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.nixpkgs-stable.follows = "nixpkgs";
     };
@@ -40,10 +40,6 @@
     };
     jj-starship = {
       url = "github:dmmulroy/jj-starship";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    bootvine = {
-      url = "git+https://codeberg.org/wvhulle/bootvine";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

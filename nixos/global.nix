@@ -29,7 +29,7 @@ let
 
   agenix = {
     imports = [ inputs.agenix.nixosModules.age ];
-    environment.systemPackages = [ inputs.agenix.packages.${pkgs.system}.agenix ];
+    environment.systemPackages = [ inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.agenix ];
   };
 
   # TODO remove
