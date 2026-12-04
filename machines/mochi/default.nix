@@ -165,6 +165,15 @@ let
     networking.firewall.checkReversePath = "loose"; # https://nixos.wiki/wiki/Tailscale#No_internet_when_using_an_exit_node
   };
 
+  srsly = {
+    imports = [ inputs.srsly.nixosModules.default ];
+    services.srsly = {
+      enable = true;
+      environmentFile = config.age.secrets.srsly-env.path;
+    };
+    age.secrets.srsly-env.file = ../../secrets/srsly-env.age;
+  };
+
 in
 {
   imports = [
@@ -184,6 +193,7 @@ in
     adguard
     tailscale
     immich
+    srsly
   ];
 
   services.xserver.xkb = {

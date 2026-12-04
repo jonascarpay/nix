@@ -170,6 +170,21 @@
         "type": "github"
       }
     },
+    "mkflake_3": {
+      "locked": {
+        "lastModified": 1712284878,
+        "narHash": "sha256-66dqRuL4kQw9r/xthE7RbTdaszwUZLdjwFwFloeu6NI=",
+        "owner": "jonascarpay",
+        "repo": "mkflake",
+        "rev": "eb1172a9cd34e0a42848e787fb11a673f658c9e2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jonascarpay",
+        "repo": "mkflake",
+        "type": "github"
+      }
+    },
     "niri-flake": {
       "inputs": {
         "niri-stable": "niri-stable",
@@ -345,6 +360,7 @@
         "nix-index-database": "nix-index-database",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",
+        "srsly": "srsly",
         "unstable": "unstable",
         "wallpapers": "wallpapers"
       }
@@ -364,6 +380,27 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "srsly": {
+      "inputs": {
+        "mkflake": "mkflake_3",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796356567,
+        "narHash": "sha256-EmmmTixQrFPiaE2aHGehTo8oXk7vtZUPLkV23aMOLN8=",
+        "owner": "jonascarpay",
+        "repo": "srsly",
+        "rev": "41155948cdae3ce9ca2438ece2bc274d9afc5a69",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jonascarpay",
+        "repo": "srsly",
         "type": "github"
       }
     },
