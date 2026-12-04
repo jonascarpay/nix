@@ -103,9 +103,9 @@ let
   };
 
   githubHosts = {
-    home-manager.users.jmc.programs.ssh.matchBlocks."github.com" = {
-      user = "git";
-      identityFile = "/home/jmc/Keys/ssh/id_ed25519";
+    home-manager.users.jmc.programs.ssh.settings."github.com" = {
+      User = "git";
+      IdentityFile = "/home/jmc/Keys/ssh/id_ed25519";
     };
   };
 
@@ -122,7 +122,7 @@ let
         # During setup, the admin interface is indeed presented on the expected
         # port, but then after setup the dashboard is hosted on port 80. Maybe
         # this is intentional, but I find it confusing.
-        http.address = "0.0.0.0:${config.services.adguardhome.port}"; # TODO what is this dumb workaround
+        http.address = "0.0.0.0:3000";
         filtering.rewrites =
           let
             mochi-ts = "100.91.139.59";
@@ -136,7 +136,7 @@ let
     networking.firewall.allowedUDPPorts = [ 53 ];
     services.caddy.virtualHosts."adguard.mochi.lan".extraConfig = ''
       tls internal
-      reverse_proxy localhost:${builtins.toString(config.services.adguardhome.port)}
+      reverse_proxy localhost:3000
     '';
   };
 
