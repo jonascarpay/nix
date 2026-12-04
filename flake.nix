@@ -90,11 +90,6 @@
         module = ./machines/dumple;
       };
 
-      nixosConfigurations.onigiri = mkNixosSystem {
-        system = "aarch64-linux";
-        module = ./machines/onigiri;
-      };
-
       nixosConfigurations.mochi = mkNixosSystem {
         system = "x86_64-linux";
         module = ./machines/mochi;
