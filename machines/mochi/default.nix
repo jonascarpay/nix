@@ -4,6 +4,19 @@ let
   # TODO: filebrowser, currently in 25.11
   # TODO: vaultwarden
 
+  # i3-12100 (Alder Lake, UHD 730): VA-API/QuickSync for jellyfin and immich transcoding
+  igpu = {
+    hardware.graphics = {
+      enable = true;
+      extraPackages = [
+        pkgs.intel-media-driver # VA-API (iHD)
+        pkgs.vpl-gpu-rt # QuickSync
+        pkgs.intel-compute-runtime # OpenCL, for HDR tone mapping
+      ];
+    };
+    services.immich.accelerationDevices = [ "/dev/dri/renderD128" ];
+  };
+
   jellyfin = {
     services.jellyfin = {
       enable = true;
@@ -188,6 +201,7 @@ in
     # git-sync
     ./hardware-configuration.nix
     githubHosts
+    igpu
     jellyfin
     paperless
     adguard
