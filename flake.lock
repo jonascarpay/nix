@@ -245,26 +245,6 @@
         "type": "github"
       }
     },
-    "nix-darwin": {
-      "inputs": {
-        "nixpkgs": [
-          "unstable"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796352728,
-        "narHash": "sha256-WCJhx2FSyKfD6WUafVV0uQdMSzxHh6deihCY1P5zvRg=",
-        "owner": "LnL7",
-        "repo": "nix-darwin",
-        "rev": "577bc862f3874459327c8b4cdf40c276c7e3f496",
-        "type": "github"
-      },
-      "original": {
-        "owner": "LnL7",
-        "repo": "nix-darwin",
-        "type": "github"
-      }
-    },
     "nix-index-database": {
       "inputs": {
         "nixpkgs": [
@@ -356,7 +336,6 @@
         "home-manager": "home-manager",
         "jj-starship": "jj-starship",
         "niri-flake": "niri-flake",
-        "nix-darwin": "nix-darwin",
         "nix-index-database": "nix-index-database",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",

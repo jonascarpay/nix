@@ -21,10 +21,6 @@
       url = "github:jonascarpay/dm-mono-patched";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-darwin = {
-      url = "github:LnL7/nix-darwin";
-      inputs.nixpkgs.follows = "unstable";
-    };
     niri-flake = {
       url = "github:bugeats/niri-flake"; # TODO: back to sodiboo once https://github.com/sodiboo/niri-flake/issues/1856 is fixed; see also /issues/1365
       inputs.nixpkgs.follows = "nixpkgs";
@@ -58,25 +54,12 @@
         specialArgs.inputs = inputs;
       };
 
-      mkDarwinSystem = { system, module }: inputs.nix-darwin.lib.darwinSystem {
-        modules = [
-          module
-        ];
-        specialArgs.unstable = import inputs.unstable { inherit system; };
-        specialArgs.inputs = inputs;
-      };
-
     in
     {
       homeManagerModules = {
         home = import ./home;
         desktop = import ./desktop;
         vim = import ./home/vim;
-      };
-
-      darwinConfigurations.bagel = mkDarwinSystem {
-        system = "aarch64-darwin";
-        module = ./machines/bagel;
       };
 
       nixosConfigurations.norf = mkNixosSystem {
