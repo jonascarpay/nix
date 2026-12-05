@@ -125,12 +125,6 @@ in
 
   programs.fzf.enable = true;
 
-  programs.eza = {
-    enable = true;
-    git = true;
-    icons = "auto";
-  };
-
   programs.fd = {
     enable = true;
     ignores = [ ".git/*" ];

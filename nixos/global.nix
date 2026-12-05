@@ -27,6 +27,20 @@ let
     programs.fish.enable = true;
   };
 
+  # System-wide eza aliases, so root (and any other user) gets them too.
+  eza = {
+    environment.systemPackages = [ pkgs.eza ];
+    environment.shellAliases =
+      let eza = "eza --icons auto --git";
+      in {
+        ls = eza;
+        ll = "${eza} -l";
+        la = "${eza} -a";
+        lt = "${eza} --tree";
+        lla = "${eza} -la";
+      };
+  };
+
   agenix = {
     imports = [ inputs.agenix.nixosModules.age ];
     environment.systemPackages = [ inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.agenix ];
@@ -57,6 +71,7 @@ in
     agenix
     words-txt
     fish
+    eza
     # caches
     # notifications-token
     nix-index-database
