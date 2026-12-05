@@ -3,9 +3,9 @@
 let
 
   githubHosts = {
-    home-manager.users.jmc.programs.ssh.matchBlocks."github.com" = {
-      user = "git";
-      identityFile = "~/Keys/ssh/id_ed25519";
+    home-manager.users.jmc.programs.ssh.settings."github.com" = {
+      User = "git";
+      IdentityFile = "~/Keys/ssh/id_ed25519";
     };
   };
 

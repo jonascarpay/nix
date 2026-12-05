@@ -34,16 +34,16 @@ let
       file = ../../secrets/woven/id_personal_github.age;
       owner = "jmc";
     };
-    home-manager.users.jmc.programs.ssh.matchBlocks = {
+    home-manager.users.jmc.programs.ssh.settings = {
       floorbox = {
-        hostname = "IN-197182981927-L.pc.internal.woven.tech";
-        user = "jonas-carpay";
-        identityFile = "~/.ssh/id_ed25519";
+        HostName = "IN-197182981927-L.pc.internal.woven.tech";
+        User = "jonas-carpay";
+        IdentityFile = "~/.ssh/id_ed25519";
       };
       github_personal = {
-        hostname = "github.com";
-        user = "git";
-        identityFile = config.age.secrets.id_personal_github.path;
+        HostName = "github.com";
+        User = "git";
+        IdentityFile = config.age.secrets.id_personal_github.path;
       };
     };
   };
