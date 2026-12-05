@@ -123,8 +123,6 @@ in
 
   };
 
-  nixpkgs.config.allowUnfree = true;
-
   environment.systemPackages = [ pkgs.vim ];
 
   services.openssh.enable = true;

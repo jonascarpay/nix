@@ -90,7 +90,7 @@ in
     ];
   };
 
-  nixpkgs.config.allowUnfree = true; # TODO move to flake cfg?
+  nixpkgs.config.allowUnfree = true;
 
   security.sudo.wheelNeedsPassword = false;
   services.openssh = {

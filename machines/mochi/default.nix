@@ -205,8 +205,6 @@ in
 
   security.rtkit.enable = true;
 
-  nixpkgs.config.allowUnfree = true; # TODO global?
-
   networking.hostName = "mochi";
   time.timeZone = "Asia/Tokyo";
   powerManagement.cpuFreqGovernor = lib.mkDefault "ondemand";
