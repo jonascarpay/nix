@@ -27,12 +27,28 @@ let
       wallpaperPath = "/home/jmc/Wallpapers/papes";
     };
   };
+
+  jp = {
+    home-manager.users.jmc.i18n.inputMethod = {
+      enable = true;
+      type = "fcitx5";
+      fcitx5.addons = [
+        pkgs.fcitx5-mozc
+        pkgs.fcitx5-table-other
+      ];
+    };
+    fonts.packages = [
+      pkgs.kanji-stroke-order-font
+      pkgs.ipafont
+      pkgs.kochi-substitute
+    ];
+  };
 in
 {
   imports = [
     ../../nixos/fonts.nix
-    ../../desktop/jp.nix # TODO probably inline
     ../../desktop
+    jp
   ];
 
   programs.firefox.enable = true;
