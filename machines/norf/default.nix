@@ -155,8 +155,6 @@ in
 
   time.timeZone = "Asia/Tokyo";
   time.hardwareClockInLocalTime = true;
-  i18n.defaultLocale = "en_US.UTF-8";
-
   services.tailscale.enable = true;
 
   programs.appimage.enable = true;

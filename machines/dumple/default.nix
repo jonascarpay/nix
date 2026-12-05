@@ -74,8 +74,6 @@ in
   services.timesyncd.enable = lib.mkForce true;
   services.automatic-timezoned.enable = true;
 
-  i18n.defaultLocale = "en_US.UTF-8"; # TODO to global
-
   networking.firewall.enable = false;
 
   hardware.opengl.enable = true;
