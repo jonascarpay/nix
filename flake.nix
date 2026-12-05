@@ -55,12 +55,6 @@
 
     in
     {
-      homeManagerModules = {
-        home = import ./home;
-        desktop = import ./desktop;
-        vim = import ./home/vim;
-      };
-
       nixosConfigurations.norf = mkNixosSystem {
         system = "x86_64-linux";
         module = ./machines/norf;
