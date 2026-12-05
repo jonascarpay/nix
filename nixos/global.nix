@@ -46,20 +46,6 @@ let
     environment.systemPackages = [ inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.agenix ];
   };
 
-  # TODO remove
-  words-txt = {
-    environment.etc."words.txt".source =
-      let
-        src = pkgs.fetchFromGitHub {
-          owner = "dwyl";
-          repo = "english-words";
-          rev = "11735d0d68f051b817ad224e14d999acc94fcf00";
-          sha256 = "sha256-xdCsKX04Zc2mtUTic+WDtBL+02lFYzHne7gm7pXd50o=";
-        };
-      in
-      "${src}/words.txt";
-  };
-
   nix-index-database = {
     imports = [ inputs.nix-index-database.nixosModules.nix-index ];
     programs.nix-index-database.comma.enable = true;
@@ -69,7 +55,6 @@ in
   imports = [
     home-manager
     agenix
-    words-txt
     fish
     eza
     # caches
