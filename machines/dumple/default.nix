@@ -75,7 +75,7 @@ in
 
   networking.firewall.enable = false;
 
-  hardware.opengl.enable = true;
+  hardware.graphics.enable = true;
 
   nix.settings.extra-experimental-features = [ "fetch-closure" ];
 
