@@ -70,7 +70,6 @@ in
       cgr = "cd (git rev-parse --show-toplevel)";
       cwr = "cd (dirname (git rev-parse --git-common-dir))";
       dv = "cd ~/Dev/";
-      ndh = "cd ~/Dev/NDH/";
       g = "git";
       ga = "git add";
       gaa = "git add --all";
