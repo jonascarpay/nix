@@ -73,7 +73,6 @@ in
     fish
     eza
     # caches
-    # notifications-token
     nix-index-database
   ];
   environment = {

@@ -1,6 +1,5 @@
 let
   keys = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICLZXTo2vmkOc2SlC+7O/SJpyyCezMTKOMfVWXNVAQ9v onigiri"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKsizaxtIeyReX6Ncsx5MXuQOYvYPlkmeGUOZL3XAzVU dumpling"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICRECW5TN4ndY2iOieCGtmbTYx+XbRtLJv0FchJwB6tz norf"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIA3qGNMkp8TuKmAEgia16XiSLXK+F0tVix8cHeaxPw5 mochi"
@@ -8,15 +7,5 @@ let
   ];
 in
 {
-  "gemini-api-key.age".publicKeys = keys;
   "srsly-env.age".publicKeys = keys;
-  "noip.age".publicKeys = keys;
-  "ha-secrets.age".publicKeys = keys;
-  # TODO remove
-  "notifications-token.age".publicKeys = keys;
-  # ndh
-  "ndh-openvpn-laptop.age".publicKeys = keys;
-  "ndh-openvpn-desktop.age".publicKeys = keys;
-  # Wireguard
-  "wg-onigiri.age".publicKeys = keys;
 }
