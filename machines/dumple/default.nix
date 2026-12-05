@@ -83,7 +83,7 @@ in
   services.libinput.mouse.accelProfile = if config.services.libinput.enable then "flat" else builtins.abort "No libinput";
   services.libinput.touchpad.accelProfile = if config.services.libinput.enable then "flat" else builtins.abort "No libinput";
 
-  home-manager.users.jmc = {
+  home-manager.users.jmc = { config, ... }: {
     imports = [
       wallpaper
       ../../desktop/qalculate.nix
@@ -117,6 +117,7 @@ in
     };
 
     programs.firefox.enable = true;
+    programs.firefox.configPath = "${config.xdg.configHome}/mozilla/firefox";
 
   };
 

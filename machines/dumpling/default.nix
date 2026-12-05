@@ -51,7 +51,7 @@ in
   # https://wiki.archlinux.org/title/HiDPI#X_Resources
   # services.xserver.dpi = 96 * 2;
 
-  home-manager.users.jmc = {
+  home-manager.users.jmc = { config, ... }: {
     imports = [
       wallpaper
     ];
@@ -83,6 +83,7 @@ in
     };
 
     programs.firefox.enable = true;
+    programs.firefox.configPath = "${config.xdg.configHome}/mozilla/firefox";
 
   };
 
