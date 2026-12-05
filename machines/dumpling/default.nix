@@ -40,7 +40,6 @@ in
 
   networking.hostName = "dumpling"; # Define your hostname.
 
-  networking.networkmanager.enable = true;
   services.timesyncd.enable = lib.mkForce true;
   services.automatic-timezoned.enable = true;
 

@@ -70,7 +70,6 @@ in
 
   networking.hostName = "dumple";
 
-  networking.networkmanager.enable = true;
   services.timesyncd.enable = lib.mkForce true;
   services.automatic-timezoned.enable = true;
 
