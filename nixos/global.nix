@@ -57,7 +57,6 @@ in
     agenix
     fish
     eza
-    # caches
     nix-index-database
   ];
   environment = {
