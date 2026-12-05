@@ -31,7 +31,6 @@ in
       serial.adapter = "zstack"; # https://github.com/Koenkk/zigbee2mqtt/discussions/24364
       frontend = {
         port = z2m-port;
-        # url = "http://zigbee.onigiri.lan";
       };
       availability.enabled = true;
       # HA now runs as an OCI container (not services.home-assistant), so this
