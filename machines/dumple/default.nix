@@ -89,7 +89,6 @@ in
   home-manager.users.jmc = {
     imports = [
       wallpaper
-      claude
       ../../desktop/qalculate.nix
     ];
 
